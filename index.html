@@ -60,7 +60,7 @@
   // Opens the right store for the visitor's phone. The source tag lets the store count visits from this link
   // (?s=<source> overrides the default, letters and digits only). Nothing about the visitor is kept or sent anywhere.
   (function () {
-    var APP_STORE = ""; // set to the App Store address once the iPhone version is out
+    var APP_STORE = "https://apps.apple.com/sa/app/id6838734166";
     var params = new URLSearchParams(location.search);
     var clean = function (v, d) { return (v && /^[a-z0-9_]{1,30}$/.test(v)) ? v : d; };
     var source = clean(params.get("s"), "whatsapp");
@@ -81,6 +81,10 @@
       }
     } else if (/Android/.test(ua)) {
       location.replace(play);
+    } else if (APP_STORE) {
+      // A computer: both stores, so the visitor picks the phone they have.
+      var b = document.getElementById("appstore");
+      b.href = APP_STORE; b.hidden = false;
     }
   })();
 </script>
